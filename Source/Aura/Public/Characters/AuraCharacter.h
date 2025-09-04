@@ -9,6 +9,8 @@
 
 class USpringArmComponent;
 class UCameraComponent;
+class AAuraPlayerState;
+class AAuraBaseHUD;
 
 UCLASS()
 class AURA_API AAuraCharacter : public ACharacterBase
@@ -17,12 +19,17 @@ class AURA_API AAuraCharacter : public ACharacterBase
 
 public:
 	AAuraCharacter();
+
+	virtual void PossessedBy(AController* NewController) override;
+	virtual void OnRep_PlayerState() override;
 	
 private:
 
+	void InitAbilityActorInfo();
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<USpringArmComponent> SpringArm;
 
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<UCameraComponent> Camera;
+	
 };
